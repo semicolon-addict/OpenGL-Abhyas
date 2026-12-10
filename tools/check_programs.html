@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Program check</title>
+<!-- Runs every sample program for 30 frames and shows the last one. Add #id,id to check only some. Needs tools/serve.py -->
+<style>body{margin:6px;font:12px sans-serif;background:#222;color:#ddd}#g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}img{width:100%;display:block}.bad{color:#f88}</style><div id="g"></div>
+<script>const names = 'cc ffp gl3 images sandbox samples1 samples2 samples3 samples4 samples5 samples6'.split(' '); let i = 0;
+const next = () => { if (i === names.length) return go(); const s = document.createElement('script'); s.src = '../js/' + names[i++] + '.js'; s.onload = s.onerror = next; document.head.append(s); }; next();
+async function go() {
+  const want = location.hash.slice(1).split(',').filter(Boolean), ids = Object.keys(DSSamples).filter(k => !want.length || want.includes(k)), g = document.getElementById('g'), cv = document.createElement('canvas'), panel = document.createElement('div');
+  cv.style.cssText = 'position:fixed;left:-900px;width:640px;height:360px'; document.body.append(cv); window.report = {};
+  let log = []; const sb = new Sandbox(cv, { panel, log: (k, m) => log.push(k + ': ' + m), error: e => log.push('ERROR line ' + e.line + ': ' + e.message) });
+  for (const id of ids) {
+    log = []; const ok = sb.run(DSSamples[id].code); let url = ''; if (ok && sb.draw) { sb.stop(); const t0 = performance.now(); for (let f = 0; f < 30; f++) if (!sb.frame(.08)) break; sb.ffp.flush(); url = cv.toDataURL('image/jpeg', .8); log.push(((performance.now() - t0) / 30).toFixed(1) + ' ms'); }
+    const d = document.createElement('div'); d.innerHTML = url ? `<img src="${url}">` : ''; const p = document.createElement('div'); p.textContent = id + ' ' + log.slice(0, url ? 5 : 40).join(' | '); if (!ok || /ERROR|warn/.test(p.textContent)) p.className = 'bad'; d.append(p); g.append(d); window.report[id] = log; await new Promise(r => setTimeout(r));
+  }
+  document.title = 'done';
+}</script>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Export the flow animations as GIF files</title></head>
+<body style="font:16px sans-serif;margin:2em">
+<h1>Export the flow animations</h1><p id="s">Working...</p><canvas id="c" width="704" height="352"></canvas>
+<script src="../js/flows.js"></script><script src="../js/flows2.js"></script>
+<script>
+const FPS = 10, c = document.getElementById('c'), x = c.getContext('2d'), only = location.hash.slice(1);
+(async () => {
+  let total = 0;
+  for (const [name, f] of Object.entries(DSFlows)) {
+    if (only && !only.split(',').includes(name)) continue;   // export_gifs.html#tree,heap
+    const frames = [];
+    for (let i = 0; i < f.dur * FPS; i++) {
+      x.setTransform(704 / 560, 0, 0, 704 / 560, 0, 0);
+      DSDrawFlow(x, f, i / FPS, 'light');
+      frames.push(c.toDataURL('image/png'));
+    }
+    const r = await fetch('/gif', { method: 'POST', body: JSON.stringify({ name, frames, ms: 1000 / FPS }) });
+    const n = +(await r.text()); total += n;
+    document.getElementById('s').textContent = `${name}: ${Math.round(n / 1024)} KB, total ${(total / 1048576).toFixed(1)} MB`;
+  }
+  document.title = 'Done'; document.getElementById('s').textContent = `Done, ${(total / 1048576).toFixed(1)} MB`;
+})();
+</script></body></html>

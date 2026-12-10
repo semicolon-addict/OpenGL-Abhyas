@@ -1,0 +1,81 @@
+OpenGL 4.6.0 - Build 32.0.101.7088 on Intel(R) UHD Graphics
+Opened assets/scenes/sample.scene with 105 objects
+Loaded textures/bricks.png: 256 x 256
+Loaded textures/planks.png: 256 x 256
+Loaded models/house.obj: 56 triangles
+Loaded models/tree.obj: 62 triangles
+Loaded models/rock.obj: 40 triangles
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\d1.png
+Play
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g0.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g1.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g2.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g3.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g4.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g5.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g6.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g7.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g8.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g9.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g10.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g11.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g12.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g13.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g14.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g15.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g16.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g17.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g18.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g19.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g20.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g21.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g22.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g23.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g24.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g25.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g26.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g27.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g28.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g29.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g30.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g31.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g32.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g33.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g34.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g35.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g36.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g37.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g38.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g39.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g40.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g41.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g42.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g43.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g44.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g45.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g46.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g47.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g48.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g49.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g50.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g51.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g52.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g53.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g54.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g55.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g56.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g57.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g58.png
+Collected Coin. Score 1
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g59.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g60.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g61.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g62.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g63.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g64.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g65.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g66.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g67.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g68.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\g69.png
+Saved C:\Users\Rugved\AppData\Local\Temp\claude\s\342514072358\scratchpad\d2.png

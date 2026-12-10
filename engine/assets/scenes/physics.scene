@@ -1,0 +1,1060 @@
+environment
+  [Environment]
+    sky_top 0.16 0.36 0.72
+    sky_horizon 0.78 0.80 0.82
+    ground 0.28 0.25 0.2
+    ambient 0.9
+    fog 0.008
+    exposure 0.95
+    bloom 0.45
+entity Sun
+  parent -1
+  [Transform]
+    position 0 10 0
+    rotation -50 30 0
+    scale 1 1 1
+  [Light]
+    type Sun
+    color 1 0.95 0.85
+    intensity 3
+entity Camera
+  parent -1
+  [Transform]
+    position 0 5 13
+    rotation -15 0 0
+    scale 1 1 1
+  [Camera]
+    field_of_view 55
+entity Floor
+  parent -1
+  [Transform]
+    position 0 -0.5 0
+    rotation 0 0 0
+    scale 20 1 20
+  [Collider]
+  [Mesh Renderer]
+    mesh cube
+    texture checker
+    color 0.55 0.6 0.66
+    roughness 0.8
+    tiling 10
+entity Ball
+  parent -1
+  [Transform]
+    position -0.976865 2 -1.72449
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.805978 2.45 0.645438
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 0.633877 2.9 1.01734
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.265231 3.35 -1.44738
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.106738 3.8 -1.12425
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.81346 4.25 0.309353
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.47317 4.7 1.24502
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.49776 5.15 -0.0536259
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.86387 5.6 -0.0359761
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.73693 6.05 -0.640193
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.76552 6.5 -1.41892
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.77123 6.95 -1.25613
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.18891 7.4 -0.284233
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 0.0640276 7.85 0.119251
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.2047 8.3 1.38054
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.71685 8.75 -0.790913
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.65592 9.2 -1.05837
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.191993 9.65 -1.00739
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.2215 10.1 0.626099
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.71477 10.55 -0.913075
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.87302 11 1.73167
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.16416 11.45 -1.79335
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.36247 11.9 -1.72782
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 0.515617 12.35 0.60441
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.39406 12.8 0.113767
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.14221 13.25 -0.556727
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.251127 13.7 -0.569095
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 0.96051 14.15 0.182611
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.862125 14.6 -0.487154
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.571542 15.05 -1.71618
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.64029 15.5 -0.32112
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 0.054253 15.95 0.869563
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.21119 16.4 0.610848
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.0825909 16.85 -1.07501
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.71865 17.3 -1.73232
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.3085 17.75 -1.69314
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.00233 18.2 -1.02174
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.36755 18.65 0.545149
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.435202 19.1 -1.81875
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.86811 19.55 1.75707
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 0.551615 20 -1.85488
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 0.331516 20.45 0.341114
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.0296 20.9 -0.544704
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 0.802444 21.35 1.99009
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.4997 21.8 -0.714149
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.68805 22.25 -0.329343
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.42548 22.7 0.2523
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.283348 23.15 -1.42707
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.97285 23.6 -0.774935
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.75761 24.05 -1.01254
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 0.362088 24.5 1.42413
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.15358 24.95 -0.607336
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.7928 25.4 0.76213
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.492039 25.85 -1.26424
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -1.87906 26.3 0.641281
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.0425185 26.75 -1.1081
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.3235 27.2 1.03459
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.91 0.36 0.28
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position -0.245877 27.65 -1.88947
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.25 0.6 0.85
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 0.453084 28.1 0.376065
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.95 0.75 0.3
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
+entity Ball
+  parent -1
+  [Transform]
+    position 1.46556 28.55 -1.81951
+    rotation 0 0 0
+    scale 0.7 0.7 0.7
+  [Collider]
+    shape Sphere
+    radius 0.5
+  [Mesh Renderer]
+    mesh sphere
+    color 0.35 0.7 0.45
+    roughness 0.35
+  [Rigid Body]
+    mass 1
+    bounce 0.45
+    friction 0.3
