@@ -83,10 +83,10 @@ gluNewQuadric()|Creates the settings object that GLU shapes need. Do it once in 
 gluSphere(quadric, radius, slices, stacks)|Draws a sphere with normals, poles on the z axis.|lighting
 gluCylinder(quadric, base, top, height, slices, stacks)|Draws a tube or cone along +z. The ends are open.|hierarchy
 gluDisk(quadric, inner, outer, slices, loops)|Draws a disc or ring in the xy plane. Use it to cap a cylinder.|hierarchy
-getTime()|Sandbox helper: seconds since start. In ds_study.h it uses QueryPerformanceCounter.|easing
+getTime()|Sandbox helper: seconds since start. In study.h it uses QueryPerformanceCounter.|easing
 keyDown(key)|Sandbox helper: 1 while a key is held, such as VK_LEFT or 'A'.|easing
-loadTextTexture(text, pixels, &tex, &w, &h)|Sandbox helper: draws text into a texture. ds_study.h has the Windows version.|text
-stbi_load(file, &w, &h, &n, channels)|Loads an image. In the sandbox the file "heightmap.png" is available.|terrain
+loadTextTexture(text, pixels, &tex, &w, &h)|Sandbox helper: draws text into a texture. study.h has the Windows version.|text
+stbi_load(file, &w, &h, &n, channels)|Loads an image. In the sandbox the file "heightmap.png" (128 × 128 grey) is available.|terrain
 glCreateShader(type)|Makes an empty shader: GL_VERTEX_SHADER or GL_FRAGMENT_SHADER.|shaders
 glShaderSource(shader, 1, &text, NULL)|Gives the GLSL text to a shader.|shaders
 glCompileShader(shader)|Compiles it. Then ask for GL_COMPILE_STATUS and read the log.|shaders

@@ -7,9 +7,9 @@ if not exist scene.cpp (
 rem A program with main() is a console program. Everything else needs the window in main.cpp.
 findstr /R /C:"^int main(" scene.cpp >nul
 if not errorlevel 1 (
-    cl.exe /nologo /EHsc /std:c++17 /utf-8 /D_CRT_SECURE_NO_WARNINGS scene.cpp /Fe:demo.exe
+    cl.exe /nologo /EHsc /std:c++17 /utf-8 /D_CRT_SECURE_NO_WARNINGS scene.cpp /Fe:program.exe
 ) else (
-    cl.exe /nologo /EHsc /std:c++17 /utf-8 /D_CRT_SECURE_NO_WARNINGS main.cpp /Fe:demo.exe /link /SUBSYSTEM:WINDOWS
+    cl.exe /nologo /EHsc /std:c++17 /utf-8 /D_CRT_SECURE_NO_WARNINGS main.cpp /Fe:program.exe /link /SUBSYSTEM:WINDOWS
 )
 if errorlevel 1 exit /b 1
-demo.exe
+program.exe

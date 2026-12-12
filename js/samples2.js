@@ -2,7 +2,7 @@
 (function (G) {
 const P = G.DSParts, S = G.DSSamples, std = P.head;
 
-S.bubble = { title: "Thembu's glass suit and headlights", code: `${std}${P.box}${P.paint}${P.light}${P.thembu}
+S.bubble = { title: "Glass dome and headlights", code: `${std}${P.box}${P.paint}${P.light}${P.strider}
 GLUquadric* quad = NULL;
 float alpha = 0.28f;
 bool drawGlassLast = true, depthWrite = false, glow = true;
@@ -83,7 +83,7 @@ void render(void)
     glPushMatrix();
     glRotatef(getTime() * 15.0f, 0.0f, 1.0f, 0.0f);
     if (!drawGlassLast) glassDome();
-    drawThembu(0.0f, 0.0f);
+    drawStrider(0.0f, 0.0f);
     if (drawGlassLast) glassDome();
     glPopMatrix();
 
@@ -93,7 +93,7 @@ void render(void)
 void update(void) { }
 ` };
 
-S.fog = { title: 'Monsoon fog', code: `${std}${P.box}${P.paint}${P.tree}
+S.fog = { title: 'Fog over the hills', code: `${std}${P.box}${P.paint}${P.tree}
 int mode = 1;                    // 0 linear, 1 exp, 2 exp2
 float density = 0.035f, start = 5.0f, end = 60.0f;
 float fogColor[4] = { 0.62f, 0.74f, 0.78f, 1.0f };
@@ -141,7 +141,7 @@ void render(void)
             drawTree();
             glPopMatrix();
         }
-    for (int ridge = 0; ridge < 3; ridge++)      // Sahyadri ridges, each one paler
+    for (int ridge = 0; ridge < 3; ridge++)      // mountain ridges, each one paler
         for (int i = 0; i < 26; i++)
         {
             float h = 6.0f + ridge * 5.0f + floorf(4.0f * sinf(i * 0.6f + ridge * 2.0f));
@@ -252,7 +252,7 @@ void update(void)
             splashes[nextSplash].z = d->z;
             splashes[nextSplash].age = 0.0f;
             nextSplash = (nextSplash + 1) % SPLASHES;
-            spawn(d, 0);                         // recycle, never malloc during the demo
+            spawn(d, 0);                         // recycle, never malloc while it runs
         }
     }
     for (int i = 0; i < SPLASHES; i++) splashes[i].age += dt;
@@ -602,7 +602,7 @@ void paint(float r, float g, float b)
     if (shadowPass) glColor3f(0.55f, 0.58f, 0.66f);      // everything becomes one dark tint
     else            glColor3f(r, g, b);
 }
-${P.light}${P.thembu}
+${P.light}${P.strider}
 float sunAngle = 55.0f;
 bool useStencil = true, showPuddle = true;
 
@@ -626,11 +626,11 @@ void shadowMatrix(float plane[4], float light[4])
     glMultMatrixf(m);
 }
 
-void thembu(void)
+void strider(void)
 {
     glPushMatrix();
     glRotatef(getTime() * 20.0f, 0.0f, 1.0f, 0.0f);
-    drawThembu(getTime() * 4.0f, 0.8f);
+    drawStrider(getTime() * 4.0f, 0.8f);
     glPopMatrix();
 }
 
@@ -679,7 +679,7 @@ void render(void)
     glPushMatrix();
     shadowMatrix(ground, light);
     shadowPass = 1;
-    thembu();
+    strider();
     shadowPass = 0;
     glPopMatrix();
     glDisable(GL_POLYGON_OFFSET_FILL);
@@ -706,7 +706,7 @@ void render(void)
         glTranslatef(0.0f, -1.28f, 0.0f);
         glScalef(1.0f, -1.0f, 1.0f);                     // mirror in y = -0.64
         glLightfv(GL_LIGHT0, GL_POSITION, light);
-        thembu();
+        strider();
         glPopMatrix();
         glLightfv(GL_LIGHT0, GL_POSITION, light);
 
@@ -722,8 +722,8 @@ void render(void)
         glDisable(GL_STENCIL_TEST);
     }
 
-    // 4. the real Thembu, last
-    thembu();
+    // 4. the real Strider, last
+    strider();
 }
 
 void update(void) { }
@@ -970,7 +970,7 @@ void render(void)
 void update(void) { }
 ` };
 
-S.walk = { title: 'Grace walks, Thembu plants his feet', code: `${std}${P.box}${P.paint}${P.light}${P.grace}
+S.walk = { title: 'Ana walks, Strider plants its feet', code: `${std}${P.box}${P.paint}${P.light}${P.ana}
 float speed = 1.0f, stride = 1.5f, bodyHeight = 1.9f;
 bool showTargets = true;
 
@@ -1037,8 +1037,8 @@ void render(void)
 {
     GLfloat sun[] = { 0.5f, 1.0f, 0.6f, 0.0f };
     ImGui::SliderFloat("Walk speed", &speed, 0.0f, 3.0f);
-    ImGui::SliderFloat("Thembu stride", &stride, 0.0f, 2.5f);
-    ImGui::SliderFloat("Thembu body height", &bodyHeight, 0.8f, 2.9f);
+    ImGui::SliderFloat("Strider stride", &stride, 0.0f, 2.5f);
+    ImGui::SliderFloat("Strider body height", &bodyHeight, 0.8f, 2.9f);
     ImGui::Checkbox("Show foot targets", &showTargets);
 
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -1064,19 +1064,19 @@ void render(void)
     for (int i = 0; i < 5; i++) legIK(i, phase);
     glPopMatrix();
 
-    // Grace: two opposite sine waves, and a bob at twice the rate
+    // Ana: two opposite sine waves, and a bob at twice the rate
     glPushMatrix();
     float w = phase * 2.0f * PI;
     glTranslatef(4.2f, 0.05f * fabsf(cosf(w)), 0.5f);
     glRotatef(90.0f, 0.0f, 1.0f, 0.0f);
-    drawGrace(32.0f * sinf(w) * (speed > 0.0f ? 1.0f : 0.0f));
+    drawAna(32.0f * sinf(w) * (speed > 0.0f ? 1.0f : 0.0f));
     glPopMatrix();
 }
 
 void update(void) { }
 ` };
 
-S.peacock = { title: 'Peacock fan and swaying paddy', code: `${std}${P.box}${P.paint}${P.light}
+S.peacock = { title: 'Bird fan and swaying grass', code: `${std}${P.box}${P.paint}${P.light}
 float open_ = 0.0f, wind = 1.0f;
 int feathers = 23;
 bool play = true;
@@ -1142,7 +1142,7 @@ void render(void)
 
     peacock(open_);
 
-    // paddy: one sine wave travels through the field. x and z shift the phase.
+    // grass: one sine wave travels through the field. x and z shift the phase.
     for (int i = 0; i < 26; i++)
         for (int j = 0; j < 12; j++)
         {
@@ -1170,8 +1170,8 @@ void render(void)
 void update(void) { }
 ` };
 
-P.plateau = `
-void drawPlateau(void)
+P.meadow = `
+void drawMeadow(void)
 {
     for (int i = 0; i < 14; i++)                          // grass tiles
         for (int j = 0; j < 12; j++)
@@ -1180,7 +1180,7 @@ void drawPlateau(void)
             paint(0.22f * k, 0.60f * k, 0.25f * k);
             boxAt(-26.0f + i * 4.0f, -0.25f, 12.0f - j * 4.0f, 4.0f, 0.5f, 4.0f);
         }
-    for (int i = 0; i < 70; i++)                          // Kaas flowers
+    for (int i = 0; i < 70; i++)                          // flowers
     {
         float x = fmodf(i * 7.31f, 40.0f) - 20.0f, z = 9.0f - fmodf(i * 4.77f, 34.0f);
         if (i % 3 == 0) paint(0.92f, 0.94f, 0.98f); else if (i % 3 == 1) paint(0.52f, 0.20f, 0.72f); else paint(0.92f, 0.80f, 0.16f);
@@ -1195,8 +1195,8 @@ void drawPlateau(void)
 }
 `;
 
-S.sonar = { title: "Thembu's sonar vision", code: `${std}${P.box}
-int sonar = 1;                       // 1 while we look through Thembu's senses
+S.sonar = { title: "Strider's sonar vision", code: `${std}${P.box}
+int sonar = 1;                       // 1 while we look through Strider's senses
 int whitePass = 0;                   // 1 while the outline is drawn
 
 // The one place colours pass through. Grey is a dot product with the eye's sensitivity.
@@ -1213,7 +1213,7 @@ void paint(float r, float g, float b)
     else
         glColor3f(r, g, b);
 }
-${P.grace}${P.plateau}
+${P.ana}${P.meadow}
 int winW = 800, winH = 600;
 bool autoSwitch = true, outline = true, overlay = true;
 float vignette = 0.85f;
@@ -1235,13 +1235,13 @@ void resize(int width, int height)
     glMatrixMode(GL_MODELVIEW);
 }
 
-// white outline: mark Grace in the stencil buffer, then draw thick lines only outside the mark
-void graceWithOutline(void)
+// white outline: mark Ana in the stencil buffer, then draw thick lines only outside the mark
+void anaWithOutline(void)
 {
     glEnable(GL_STENCIL_TEST);
     glStencilFunc(GL_ALWAYS, 1, 0xff);
     glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
-    drawGrace(0.0f);
+    drawAna(0.0f);
 
     if (outline && sonar)
     {
@@ -1250,7 +1250,7 @@ void graceWithOutline(void)
         glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
         glLineWidth(6.0f);
         whitePass = 1;
-        drawGrace(0.0f);
+        drawAna(0.0f);
         whitePass = 0;
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
     }
@@ -1300,8 +1300,8 @@ void render(void)
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
     glLoadIdentity();
     gluLookAt(sinf(getTime() * 0.3f) * 2.0f, 2.4f, 10.0f,  0.0, 1.8, 0.0,  0.0, 1.0, 0.0);
-    drawPlateau();
-    graceWithOutline();
+    drawMeadow();
+    anaWithOutline();
 
     if (sonar && overlay)
     {
@@ -1337,7 +1337,7 @@ void render(void)
 void update(void) { }
 ` };
 
-S.montage = { title: 'Crossfade, flash and memory frame', code: `${std}${P.box}${P.paint}${P.light}${P.thembu}${P.plateau}
+S.montage = { title: 'Crossfade, flash and memory frame', code: `${std}${P.box}${P.paint}${P.light}${P.strider}${P.meadow}
 int winW = 800, winH = 600;
 GLuint screenTex = 0;
 float t = 0.0f;
@@ -1366,7 +1366,7 @@ void resize(int width, int height)
     glMatrixMode(GL_MODELVIEW);
 }
 
-void sceneA(void)                     // Thembu on the plateau
+void sceneA(void)                     // Strider on the meadow
 {
     GLfloat sun[] = { 0.4f, 1.0f, 0.6f, 0.0f };
     glClearColor(0.60f, 0.74f, 0.80f, 1.0f);
@@ -1374,9 +1374,9 @@ void sceneA(void)                     // Thembu on the plateau
     glLoadIdentity();
     gluLookAt(4.0, 3.5, 11.0,  0.0, 1.5, 0.0,  0.0, 1.0, 0.0);
     glLightfv(GL_LIGHT0, GL_POSITION, sun);
-    drawPlateau();
+    drawMeadow();
     glTranslatef(0.0f, 0.65f, 0.0f);
-    drawThembu(getTime() * 4.0f, 1.0f);
+    drawStrider(getTime() * 4.0f, 1.0f);
 }
 
 void sceneB(void)                     // terraces at sunset
@@ -1452,7 +1452,7 @@ void render(void)
     }
     glEnd();
 
-    // 5. white flash every 7 s, like the jump to space at 0:33
+    // 5. white flash every 7 s, like a cut to a new place
     float f = fmodf(getTime(), 7.0f);
     if (f < 0.6f) { glColor4f(1, 1, 1, 1.0f - f / 0.6f); fullQuad(); }
     end2D();
@@ -1461,14 +1461,14 @@ void render(void)
 void update(void) { }
 ` };
 
-S.subtitles = { title: 'Marathi subtitles and credits', code: `${std}${P.box}
-typedef struct Line { const char* marathi; const char* english; float from, to; } Line;
+S.subtitles = { title: 'Subtitles in two scripts, and credits', code: `${std}${P.box}
+typedef struct Line { const char* native; const char* english; float from, to; } Line;
 
 Line lines[2] = {
-    { "सांगण्यापेक्षा दाखवलं तर?", "What if I show you, instead of telling?", 0.5f, 4.0f },
-    { "", "Grace... what happened?", 4.8f, 7.5f }
+    { "नमस्ते, दुनिया!", "Hello, world!", 0.5f, 4.0f },
+    { "", "Where did everyone go?", 4.8f, 7.5f }
 };
-const char* credits[5] = { "DS DEMO", "Grace & Thembu", "सरीवर सर", "Blend Group", "RTR 7" };
+const char* credits[5] = { "MY FIRST FILM", "Ana & Strider", "नमस्ते", "Made with OpenGL", "Your name here" };
 
 GLuint mrTex[2], enTex[2], crTex[5];
 int mrW[2], mrH[2], enW[2], enH[2], crW[5], crH[5];
@@ -1480,7 +1480,7 @@ int initialize(void)
     for (int i = 0; i < 2; i++)
     {
         // Windows draws the text (so joined letters are right) and we keep it as a texture
-        loadTextTexture(lines[i].marathi, 44, &mrTex[i], &mrW[i], &mrH[i]);
+        loadTextTexture(lines[i].native, 44, &mrTex[i], &mrW[i], &mrH[i]);
         loadTextTexture(lines[i].english, 28, &enTex[i], &enW[i], &enH[i]);
     }
     for (int i = 0; i < 5; i++)
@@ -1565,18 +1565,18 @@ void update(void) { }
 S.director = { title: 'The director: scenes on a timeline', code: `${std}${P.box}${P.paint}${P.light}
 typedef struct Scene { const char* name; float start, end; int id; } Scene;
 
-// times are from your storyboard, in seconds of the song
+// a short film: start and end of each scene, in seconds of the music
 Scene scenes[] = {
-    { "Erid: what is your Earth like?",   0.0f,  32.0f, 0 },
+    { "Opening on a red planet",          0.0f,  32.0f, 0 },
     { "Space",                           33.0f,  45.0f, 1 },
-    { "Kaas plateau and landing",        45.0f,  72.0f, 2 },
-    { "Sahyadri turns green",            72.0f,  96.0f, 3 },
+    { "Landing on a meadow",             45.0f,  72.0f, 2 },
+    { "Hills turn green",                72.0f,  96.0f, 3 },
     { "Sonar vision",                    96.0f, 101.0f, 4 },
     { "Rain",                           101.0f, 122.0f, 2 },
-    { "Peacock and fields",             122.0f, 156.0f, 5 },
-    { "Paddy to sunset",                156.0f, 196.0f, 5 },
+    { "Birds and fields",               122.0f, 156.0f, 5 },
+    { "Fields to sunset",               156.0f, 196.0f, 5 },
     { "Waterfall and steps",            196.0f, 253.0f, 3 },
-    { "Back on Erid",                   253.0f, 273.0f, 0 },
+    { "Back on the red planet",         253.0f, 273.0f, 0 },
     { "Memory montage",                 273.0f, 298.0f, 6 },
     { "Credits",                        298.0f, 310.0f, 7 }
 };
@@ -1673,147 +1673,6 @@ void update(void)
     float now = getTime(), dt = now - lastTime;
     lastTime = now;
     if (play) songTime = fmodf(songTime + dt * rate, 310.0f);
-}
-` };
-
-S.minidemo = { title: 'Mini demo: Grace & Thembu in the rain', code: `${std}${P.box}
-int sonar = 0;
-void paint(float r, float g, float b)
-{
-    if (sonar) { float y = 0.299f * r + 0.587f * g + 0.114f * b; y = y * 1.35f - 0.08f; glColor3f(y, y, y); }
-    else glColor3f(r, g, b);
-}
-${P.light}${P.thembu}${P.grace}${P.plateau}
-#define DROPS 900
-float drop[DROPS][4];
-GLuint world = 0, greyWorld = 0;
-float lastTime = 0.0f;
-int winW = 800, winH = 600;
-
-float rnd(float a, float b) { return a + (b - a) * (rand() / (float)RAND_MAX); }
-float smooth(float a, float b, float t) { t = (t - a) / (b - a); t = t < 0 ? 0 : (t > 1 ? 1 : t); return t * t * (3 - 2 * t); }
-
-int initialize(void)
-{
-    glEnable(GL_DEPTH_TEST);
-    setupLight();
-    for (int i = 0; i < DROPS; i++) { drop[i][0] = rnd(-18, 18); drop[i][1] = rnd(0, 13); drop[i][2] = rnd(-22, 9); drop[i][3] = rnd(13, 19); }
-
-    // the ground never changes, so compile it once in colour and once in grey
-    world = glGenLists(2);
-    greyWorld = world + 1;
-    glNewList(world, GL_COMPILE);      drawPlateau();  glEndList();
-    sonar = 1;
-    glNewList(greyWorld, GL_COMPILE);  drawPlateau();  glEndList();
-    sonar = 0;
-    return 0;
-}
-
-void resize(int width, int height)
-{
-    winW = width;  winH = height > 0 ? height : 1;
-    glViewport(0, 0, winW, winH);
-    glMatrixMode(GL_PROJECTION);
-    glLoadIdentity();
-    gluPerspective(42.0f, (float)winW / winH, 0.1f, 200.0f);
-    glMatrixMode(GL_MODELVIEW);
-}
-
-void render(void)
-{
-    float t = fmodf(getTime(), 24.0f);
-    float rain = smooth(5.0f, 8.0f, t) - smooth(20.0f, 23.0f, t);      // how hard it rains
-    sonar = (t > 10.0f && t < 13.0f);                                  // Thembu listens to the rain
-
-    GLfloat fog[4] = { 0.62f - 0.40f * rain, 0.76f - 0.44f * rain, 0.82f - 0.40f * rain, 1.0f };
-    if (sonar) fog[0] = fog[1] = fog[2] = 0.30f;
-    glClearColor(fog[0], fog[1], fog[2], 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-    glEnable(GL_FOG);
-    glFogi(GL_FOG_MODE, GL_EXP2);
-    glFogf(GL_FOG_DENSITY, 0.012f + 0.016f * rain);
-    glFogfv(GL_FOG_COLOR, fog);
-
-    // camera eases from a wide shot to the pair
-    float k = smooth(0.0f, 6.0f, t);
-    glLoadIdentity();
-    gluLookAt(12.0f - 8.0f * k, 7.0f - 3.6f * k, 22.0f - 10.0f * k,  0.0f, 1.6f, 0.0f,  0.0, 1.0, 0.0);
-
-    GLfloat sun[] = { 0.4f, 1.0f, 0.6f, 0.0f };
-    GLfloat dif[] = { 0.85f - 0.45f * rain, 0.82f - 0.40f * rain, 0.75f - 0.28f * rain, 1.0f };
-    glLightfv(GL_LIGHT0, GL_POSITION, sun);
-    glLightfv(GL_LIGHT0, GL_DIFFUSE, dif);
-
-    glCallList(sonar ? greyWorld : world);
-
-    float walk = 1.0f - smooth(5.0f, 6.0f, t);                         // they stop when the rain starts
-    glPushMatrix();
-    glTranslatef(-2.2f - 6.0f * (1.0f - smooth(0.0f, 5.5f, t)), 0.65f, 0.0f);
-    glRotatef(60.0f, 0.0f, 1.0f, 0.0f);
-    drawThembu(t * 7.0f, walk);
-    glPopMatrix();
-
-    glPushMatrix();
-    glTranslatef(2.6f - 6.0f * (1.0f - smooth(0.0f, 5.5f, t)), 0.0f, 0.8f);
-    float jump = rain > 0.9f && !sonar ? fabsf(sinf(t * 5.0f)) * 0.6f : 0.0f;
-    glTranslatef(0.0f, jump, 0.0f);
-    glRotatef(90.0f - 90.0f * smooth(5.0f, 6.5f, t), 0.0f, 1.0f, 0.0f);
-    drawGrace(walk * 32.0f * sinf(t * 7.0f));
-    glPopMatrix();
-
-    // rain
-    glDisable(GL_LIGHTING);
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    glDepthMask(GL_FALSE);
-    glLineWidth(1.5f);
-    glBegin(GL_LINES);
-    for (int i = 0; i < (int)(DROPS * rain); i++)
-    {
-        glColor4f(0.85f, 0.93f, 1.0f, 0.0f);  glVertex3f(drop[i][0] - 0.1f, drop[i][1] + 0.7f, drop[i][2]);
-        glColor4f(0.85f, 0.93f, 1.0f, 0.7f);  glVertex3f(drop[i][0], drop[i][1], drop[i][2]);
-    }
-    glEnd();
-    glDepthMask(GL_TRUE);
-
-    // screen overlay: sonar vignette, lightning, fade at the loop point
-    glDisable(GL_FOG);
-    glDisable(GL_DEPTH_TEST);
-    glMatrixMode(GL_PROJECTION);  glPushMatrix();  glLoadIdentity();  glOrtho(0, 1, 0, 1, -1, 1);
-    glMatrixMode(GL_MODELVIEW);   glLoadIdentity();
-    if (sonar)
-    {
-        glBegin(GL_QUAD_STRIP);
-        for (int i = 0; i <= 40; i++)
-        {
-            float a = i * PI / 20.0f;
-            glColor4f(0, 0, 0, 0.0f);  glVertex2f(0.5f + cosf(a) * 0.32f, 0.5f + sinf(a) * 0.32f);
-            glColor4f(0, 0, 0, 0.9f);  glVertex2f(0.5f + cosf(a) * 0.76f, 0.5f + sinf(a) * 0.76f);
-        }
-        glEnd();
-    }
-    float flash = t > 9.6f && t < 10.0f ? 1.0f - (t - 9.6f) / 0.4f : 0.0f;
-    float black = 1.0f - smooth(0.0f, 1.0f, t) + smooth(23.0f, 24.0f, t);
-    if (flash > 0.0f) { glColor4f(1, 1, 1, flash * 0.9f);  glRectf(0, 0, 1, 1); }
-    if (black > 0.0f) { glColor4f(0, 0, 0, black);         glRectf(0, 0, 1, 1); }
-    glMatrixMode(GL_PROJECTION);  glPopMatrix();
-    glMatrixMode(GL_MODELVIEW);
-    glDisable(GL_BLEND);
-    glEnable(GL_DEPTH_TEST);
-    glEnable(GL_LIGHTING);
-}
-
-void update(void)
-{
-    float now = getTime(), dt = now - lastTime;
-    lastTime = now;
-    if (dt > 0.05f) dt = 0.05f;
-    for (int i = 0; i < DROPS; i++)
-    {
-        drop[i][1] -= drop[i][3] * dt;
-        drop[i][0] += 2.0f * dt;
-        if (drop[i][1] < 0.0f) { drop[i][0] = rnd(-18, 18); drop[i][1] = 13.0f; }
-    }
 }
 ` };
 

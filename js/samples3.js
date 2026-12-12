@@ -19,7 +19,7 @@ P.gl = `#include <windows.h>
 #include <vector>
 #include <algorithm>
 #include "gl_loader.h"  // shaders, buffers and everything newer than OpenGL 1.1
-#include "ds_study.h"   // getTime(), keyDown(), ImGui sliders
+#include "study.h"      // getTime(), keyDown(), ImGui sliders
 #undef min                // windows.h has macros with these names, and they break std::min and std::max
 #undef max
 

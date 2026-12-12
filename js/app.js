@@ -1,16 +1,16 @@
 /* app.js - pages, navigation, search, notes and progress */
 (function (G) {
 'use strict';
-const SITE = 'Engine Study', PARTS = G.DSPartsList, TRACKS = G.DSTracks, SC = G.DSScenes, S = G.DSSamples, store = G.DSStore, main = document.getElementById('main'), $ = id => document.getElementById(id);
+const SITE = 'Engine Study', PARTS = G.DSPartsList, TRACKS = G.DSTracks, S = G.DSSamples, store = G.DSStore, main = document.getElementById('main'), $ = id => document.getElementById(id);
 const order = Object.fromEntries(PARTS.map((p, i) => [p.id, i])), L = G.DSLessons.slice().sort((a, b) => order[a.part] - order[b.part]); // stable: inside a part the file order stays
 const byId = Object.fromEntries(L.map(l => [l.id, l])), inPart = id => L.filter(l => l.part === id), inTrack = t => L.filter(l => t.parts.includes(l.part));
 L.forEach((l, i) => { l.n = i + 1; });
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), mm = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-const plain = h => h.replace(/<[^>]+>/g, ' '), name = l => l.short || l.title, frame = n => `assets/frames/f${String(n).padStart(3, '0')}.jpg`, link = i => `<a href="#/lesson/${i}">${name(byId[i])}</a>`;
+const plain = h => h.replace(/<[^>]+>/g, ' '), name = l => l.short || l.title, link = i => `<a href="#/lesson/${i}">${name(byId[i])}</a>`;
 /* reading at 150 words a minute, plus eight minutes for the program and the questions */
 L.forEach(l => { l.min = Math.round(plain(l.idea + l.maths + l.code + l.tryit + (l.engine || '')).split(/\s+/).length / 150) + 8; });
 const ls = (k, d) => { try { return JSON.parse(store.get(k)) || d; } catch (e) { return d; } };
-let done, live = [], scene = 5;
+let done, live = [];
 const readDone = () => { const d = ls('ds-done', []); done = new Set((Array.isArray(d) ? d : []).filter(x => byId[x])); }; readDone();
 const chips = ids => `<ul class="chips">${ids.map(i => `<li><a class="${done.has(i) ? 'done' : ''}" href="#/lesson/${i}">${name(byId[i])}</a></li>`).join('')}</ul>`;
 const next = list => list.find(l => !done.has(l.id));
@@ -23,7 +23,7 @@ const row = l => `<li class="${done.has(l.id) ? 'done' : ''}"><a href="#/lesson/
 function sidebar() {
   const q = $('q').value.trim(), h = location.hash || '#/', here = byId[h.split('/')[2]], cur = here && h.startsWith('#/lesson') ? here.part : null;
   if (q) { const f = found(q); $('nav').innerHTML = f.length ? `<h2>${f.length} found</h2><ol>${f.map(row).join('')}</ol>` : `<p class="none">No lesson has "${esc(q)}".</p>`; }
-  else $('nav').innerHTML = `<div class="toplinks"><a href="#/">Home</a><a href="#/engine">The engine</a><a href="#/ide">IDE</a><a href="#/reference">Function reference</a><a href="#/project">Project: Grace &amp; Thembu</a></div>` +
+  else $('nav').innerHTML = `<div class="toplinks"><a href="#/">Home</a><a href="#/engine">The engine</a><a href="#/ide">IDE</a><a href="#/reference">Function reference</a></div>` +
     TRACKS.map(t => `<h2 class="trk">${t.name}</h2>` + t.parts.map(p => { const a = inPart(p), d = a.filter(l => done.has(l.id)).length; return `<details class="part"${p === cur || store.get('ds-open-' + p) ? ' open' : ''} data-p="${p}"><summary>${PARTS[order[p]].name}<span>${d}/${a.length}</span></summary><ol>${a.map(row).join('')}</ol></details>`; }).join('')).join('');
   document.querySelectorAll('#nav a').forEach(a => { if (a.getAttribute('href') === h) a.setAttribute('aria-current', 'page'); });
   document.querySelectorAll('#nav .part').forEach(d => { d.querySelector('summary').onclick = () => { if (d.open) store.del('ds-open-' + d.dataset.p); else store.set('ds-open-' + d.dataset.p, '1'); }; });
@@ -75,14 +75,12 @@ function lesson(id) {
   document.title = `${l.title} | ${SITE}`; const i = l.n - 1, pv = L[i - 1], nx = L[i + 1], own = inPart(l.part), sec = [['s-idea', 'Idea'], ['s-maths', 'Maths'], ['s-flow', 'Diagram'], ['s-code', 'Code'], ['s-try', 'Try it'], ['s-bugs', 'Bugs'], ['s-engine', 'Engine'], ['s-quiz', 'Check']];
   main.innerHTML = `<article class="wrap"><p class="where">${PARTS[order[l.part]].name}, lesson ${own.indexOf(l) + 1} of ${own.length}. About ${l.min} minutes.</p><h1 class="title">${l.title}</h1><p class="lede">${l.lede}</p>
     <p class="jump">${sec.map(s => `<button type="button" data-s="${s[0]}">${s[1]}</button>`).join('')}</p>
-    ${l.shots.length ? `<div class="shots">${l.shots.map(s => `<figure><img src="${frame(s[0])}" alt="${esc(s[2] || s[1])}" width="960" height="540" loading="lazy"><figcaption>${s[1]}</figcaption></figure>`).join('')}</div>` : ''}
     <div class="text"><h2 id="s-idea">The idea</h2>${body(l.idea)}<h2 id="s-maths">The maths</h2>${body(l.maths)}</div>
     <div class="text"><h2 id="s-flow">How it is computed</h2></div><div id="flow"></div>
     <div class="text"><h2 id="s-code">${FFP.has(l.part) ? 'In fixed-function code' : 'In code'}</h2>${body(l.code)}</div>
     <div class="text"><h2 id="s-try">Try it</h2>${body(l.tryit)}</div><div id="bench"></div>
     <div class="text"><h2 id="s-bugs">When it goes wrong</h2></div><ul class="bugs">${l.bugs.map(b => `<li><b>${b[0]}</b>${body(b[1])}</li>`).join('')}</ul>
     <div class="text"><h2 id="s-engine">In the engine</h2>${body(l.engine || G.DSModern[id])}</div>
-    ${l.demo ? `<details class="mine"><summary>In the project Grace &amp; Thembu</summary><div class="text">${body(l.demo)}</div></details>` : ''}
     <section class="quiz"><div class="text"><h2 id="s-quiz">Check yourself</h2></div>${l.quiz.map((q, k) => `<fieldset data-k="${k}"><legend>${body(q[0])}</legend>${order_[k].map(j => `<label><input type="radio" name="q${k}" value="${j}"><span>${body(q[1][j])}</span></label>`).join('')}<p class="ans" role="status" hidden></p></fieldset>`).join('')}</section>
     <div class="text"><h3>Practice</h3></div>${l.practice.map(p => `<details><summary>${body(p[0])}</summary><div>${body(p[1])}</div></details>`).join('')}
     <div class="text"><h3><label for="note">My notes</label></h3></div><textarea id="note" rows="3" placeholder="Saved in this browser while you type"></textarea>
@@ -104,7 +102,7 @@ function engine() {
   main.innerHTML = `<div class="wrap"><h1 class="title">The engine</h1><p class="lede">A small game engine in about 3,900 lines of C++, with an editor in Dear ImGui. Every lesson on this site explains a piece of it.</p>
     <figure class="big"><img src="assets/engine/editor.jpg" alt="Editor: Hierarchy left, Scene in the middle with a selected object and its move arrows, Inspector right, Project and Profiler below" width="1600" height="876"><figcaption>The editor. Select in the Scene or the Hierarchy, change in the Inspector, test with Play.</figcaption></figure>
     <div class="pair">${G.DSPortable ? '' : `<figure><img src="assets/engine/play.gif" alt="The player walks and jumps to coins while an enemy follows" width="560" height="303" loading="lazy"><figcaption>Play mode: collect the coins, escape the chaser.</figcaption></figure>`}<figure><img src="assets/engine/physics.jpg" alt="Many boxes and balls in a pile" width="1600" height="876" loading="lazy"><figcaption>physics.scene: 61 objects, stacked and thrown.</figcaption></figure></div>
-    <section class="sect text"><h2>Start it</h2><p>${at} <code>E:\\DS-DEMO-STUDY\\engine</code>, start <code>bin\\engine.exe</code>. To build it yourself, start <code>build.bat</code>. It finds Visual Studio on its own, builds in under a minute and starts the program. It uses the files from your ImGui setup without any changes.</p>
+    <section class="sect text"><h2>Start it</h2><p>${at} the <code>engine</code> folder, start <code>bin\\engine.exe</code>. To build it yourself, start <code>build.bat</code>. It finds Visual Studio on its own, builds in under a minute and starts the program. Dear ImGui comes with it, in <code>engine/external/imgui</code>, unchanged.</p>
     <div class="tw"><table><tbody><tr><th>Look around</th><td>Right mouse button and W A S D, wheel to move closer, F to look at the selected object</td></tr><tr><th>Change</th><td>W move, E rotate, R scale. Hold Ctrl to snap</td></tr><tr><th>Edit</th><td>Ctrl + Z undo, Ctrl + Y redo, Ctrl + D duplicate, Del delete, Ctrl + S save</td></tr><tr><th>Play</th><td>Play button, then W A S D and space. Stop brings the scene back as it was</td></tr></tbody></table></div></section>
     <section class="sect"><h2>One frame</h2><p>This happens 60 times a second, from left to right.</p><ol class="line">${frameSteps.map(s => `<li><a href="#/lesson/${s[1]}">${s[0]}</a></li>`).join('')}</ol></section>
     <section class="sect"><h2>Which file does what</h2><p>Read the files in this order. The lessons explain what is in them.</p><div class="tw"><table><thead><tr><th>File</th><th>What it does</th><th>Lessons</th></tr></thead><tbody>${G.DSMap.map(m => `<tr><td><code>${m[0]}</code></td><td>${m[1]}</td><td>${m[2].map(link).join(', ')}</td></tr>`).join('')}</tbody></table></div></section>
@@ -112,25 +110,11 @@ function engine() {
     <section class="sect text"><h2>What it does not do</h2><p>It is made for learning. Bodies do not tip over, there is no sound, no skeletal animation and no docking, and it runs only on Windows. The list above tells you how to add most of that.</p></section></div>`;
 }
 
-/* ---------- the demo project ---------- */
-function project() {
-  document.title = `Grace & Thembu | ${SITE}`;
-  main.innerHTML = `<div class="wrap"><h1 class="title">Grace &amp; Thembu</h1>
-    <p class="lede">Your DS Demo storyboard as an example of a whole project. Pick a scene to see which techniques it needs.</p>
-    <section class="film" aria-label="Demo timeline"><div class="film-top"><img id="fimg" alt=""><div class="film-info" id="finfo" aria-live="polite"></div></div>
-    <div class="strip">${SC.map((s, i) => `<button type="button" data-i="${i}" style="flex-grow:${s.to - s.from};background-image:url(${G.DSAsset ? G.DSAsset(frame(s.f)) : frame(s.f)})" aria-label="${mm(s.from)} ${s.name}" title="${mm(s.from)} ${s.name}"></button>`).join('')}</div></section>
-    <section class="sect text"><h2>A good order to build it in</h2><ol>${G.DSPlan.map(p => `<li>${p}</li>`).join('')}</ol><p><a href="#/ide/minidemo">Run the mini demo</a> to see most of these working together.</p></section></div>`;
-  const pick = i => { scene = i; const s = SC[i]; const im = $('fimg'); im.src = G.DSAsset ? G.DSAsset(frame(s.f)) : frame(s.f); im.alt = s.alt; $('finfo').innerHTML = `<time>${mm(s.from)} to ${mm(s.to)}</time><h2>${s.name}</h2><p>${s.text}</p>${chips(s.uses)}`; main.querySelectorAll('.strip button').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); };
-  main.querySelector('.strip').onclick = e => { if (e.target.dataset.i) pick(+e.target.dataset.i); };
-  main.querySelector('.strip').onkeydown = e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const j = (scene + d + SC.length) % SC.length; pick(j); main.querySelectorAll('.strip button')[j].focus(); } };
-  pick(scene);
-}
-
 /* ---------- IDE page ---------- */
 function ide(id) {
   document.title = `IDE | ${SITE}`; const mine = () => ls('ds-mine', []); if (id) store.set('ds-prog', id);
   let cur = id || store.get('ds-prog'); if (!S[cur] && !mine().includes(cur)) cur = 'editorui';
-  const opts = () => `<optgroup label="My programs">${mine().map(n => `<option value="my:${esc(n)}">${esc(n)}</option>`).join('')}<option value="+">New program...</option></optgroup>` + PARTS.map(p => `<optgroup label="${p.name}">${inPart(p.id).flatMap(l => [l.sample, ...(l.more || [])]).map(s => `<option value="${s}">${S[s].title}</option>`).join('')}</optgroup>`).join('') + `<optgroup label="Project"><option value="minidemo">${S.minidemo.title}</option></optgroup>`;
+  const opts = () => `<optgroup label="My programs">${mine().map(n => `<option value="my:${esc(n)}">${esc(n)}</option>`).join('')}<option value="+">New program...</option></optgroup>` + PARTS.map(p => `<optgroup label="${p.name}">${inPart(p.id).flatMap(l => [l.sample, ...(l.more || [])]).map(s => `<option value="${s}">${S[s].title}</option>`).join('')}</optgroup>`).join('');
   main.innerHTML = `<div class="wrap" style="max-width:1600px"><h1 class="title" style="font-size:34px">IDE</h1><p class="text" style="margin:8px 0 0">Write C or C++ and press Run or Ctrl + Enter. With <code>initialize</code>, <code>resize</code>, <code>render</code> and <code>update</code> you get a picture, with <code>int main()</code> a console. Your changes are saved in this browser.</p>
     <div class="pick"><label for="prog">Program</label><select id="prog"></select><button class="btn" id="dup" type="button">Save as my program</button><button class="btn" id="del" type="button">Delete</button><span id="ask" hidden><input id="nm" placeholder="Name of the program" aria-label="Name of the program" maxlength="40"> <button class="btn main" id="okb" type="button">Create</button> <button class="btn" id="nob" type="button">Cancel</button></span></div><div id="bench"></div></div>`;
   const sel = $('prog'), ask = $('ask'), nm = $('nm'), del = $('del'); let pending = null, val;
@@ -155,7 +139,7 @@ function reference() {
 function route() {
   live.forEach(x => x.destroy()); live = []; document.body.classList.remove('open'); const [, page, id] = (location.hash || '#/').split('/');
   $('q').value = ''; let arg = ''; try { arg = decodeURIComponent(id || ''); } catch (e) { }
-  ({ lesson, ide, reference, engine, project }[page] || home)(arg); sidebar(); scrollTo(0, 0);
+  ({ lesson, ide, reference, engine }[page] || home)(arg); sidebar(); scrollTo(0, 0);
   if (G.DSAsset) main.querySelectorAll('img').forEach(i => { const s = i.getAttribute('src'); if (s && s.startsWith('assets/')) i.src = G.DSAsset(s); });
 }
 G.DSEditor.words = [...new Set([...Object.keys(G.GL_DOCS), ...Object.keys(G.FFP.C), 'ImGui::SliderInt', 'ImGui::End', 'ImGui::SameLine', 'ImGui::Separator', 'ImGui::TreePop', 'ImGui::PopID', 'sinf', 'cosf', 'sqrtf', 'fabsf', 'floorf', 'fmodf', 'powf', 'atan2f', 'expf', 'printf', 'GLfloat', 'GLuint', 'GLUquadric', 'std::vector', 'std::string', 'std::min', 'std::max', 'std::sort', 'std::swap', 'push_back', 'pop_back', 'nullptr'])];

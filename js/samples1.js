@@ -8,7 +8,7 @@ P.head = `#include <windows.h>
 #include <math.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include "ds_study.h"   // getTime(), keyDown(), ImGui sliders
+#include "study.h"      // getTime(), keyDown(), ImGui sliders
 
 #define PI 3.14159265f
 `;
@@ -79,10 +79,10 @@ void setupLight(void)
     glEnable(GL_COLOR_MATERIAL);
 }
 `;
-P.thembu = `
-// Thembu: a stepped brick dome with five two-part legs.
+P.strider = `
+// Strider: a stepped brick dome with five two-part legs.
 // phase drives the walk, lift is how high the feet rise (0 = standing still).
-void drawThembu(float phase, float lift)
+void drawStrider(float phase, float lift)
 {
     // body: rings of bricks that shrink towards the top
     for (int ring = 0; ring < 4; ring++)
@@ -126,11 +126,11 @@ void drawThembu(float phase, float lift)
     }
 }
 `;
-P.grace = `
+P.ana = `
 GLUquadric* quadric = NULL;
 
-// Grace: head, hair, sweater, arms and legs. swing is the walk angle in degrees.
-void drawGrace(float swing)
+// Ana: head, hair, sweater, arms and legs. swing is the walk angle in degrees.
+void drawAna(float swing)
 {
     paint(0.10f, 0.10f, 0.14f);                          // legs
     for (int s = -1; s <= 1; s += 2)
@@ -205,7 +205,7 @@ S.first = { title: 'First brick', code: `${std}
 
 int initialize(void)
 {
-    glClearColor(0.42f, 0.55f, 0.62f, 1.0f);   // monsoon sky
+    glClearColor(0.42f, 0.55f, 0.62f, 1.0f);   // rainy sky
     glClearDepth(1.0f);
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LEQUAL);
@@ -431,7 +431,7 @@ void render(void)
 void update(void) { }
 ` };
 
-S.thembu = { title: 'Thembu on the matrix stack', code: `${std}${P.box}${P.paint}${P.light}${P.thembu}
+S.strider = { title: 'Strider on the matrix stack', code: `${std}${P.box}${P.paint}${P.light}${P.strider}
 float walkSpeed = 4.0f, stepLift = 1.0f, turn = 30.0f;
 
 int initialize(void)
@@ -461,7 +461,7 @@ void render(void)
     glPushMatrix();
     glTranslatef(0.0f, 0.03f * sinf(getTime() * walkSpeed * 2.0f), 0.0f);
     glRotatef(turn, 0.0f, 1.0f, 0.0f);
-    drawThembu(getTime() * walkSpeed, stepLift);
+    drawStrider(getTime() * walkSpeed, stepLift);
     glPopMatrix();
 }
 
@@ -528,7 +528,7 @@ void render(void)
     paint(0.30f, 0.62f, 0.30f);
     boxAt(0.0f, -0.25f, 0.0f, 30.0f, 0.5f, 30.0f);
 
-    // the house from 4:07
+    // a small house
     paint(0.92f, 0.90f, 0.84f);   boxAt(0.0f, 1.4f, 0.0f, 5.0f, 2.8f, 3.2f);
     paint(0.72f, 0.14f, 0.14f);   boxAt(0.0f, 3.0f, 0.0f, 6.2f, 0.4f, 4.4f);
                                   boxAt(0.0f, 3.4f, 0.0f, 5.4f, 0.4f, 3.0f);
@@ -584,7 +584,7 @@ void render(void)
     glLoadIdentity();
     gluLookAt(sinf(getTime() * 0.4f) * 8.0f, 14.0f, 10.0f,  0.0, 0.0, -60.0,  0.0, 1.0, 0.0);
 
-    // paddy-coloured ground
+    // field-coloured ground
     glColor3f(0.36f, 0.66f, 0.28f);
     glBegin(GL_QUADS);
     glVertex3f(-120, 0, 40);  glVertex3f(120, 0, 40);  glVertex3f(120, 0, -400);  glVertex3f(-120, 0, -400);
@@ -769,7 +769,7 @@ void build(void)
         {
             if (useImage && image != NULL)
             {
-                // same lookup as loadHeightMapImage() in the heightMap project
+                // one grey pixel per height
                 int px = (int)((float)i / (N - 1) * (imgW - 1));
                 int py = (int)((float)j / (N - 1) * (imgH - 1));
                 base[i][j] = image[py * imgW + px] / 255.0f;
@@ -865,7 +865,7 @@ void render(void)
 void update(void) { }
 ` };
 
-S.monsoon = { title: 'Sahyadri turns green', code: `${std}${P.noise}
+S.greening = { title: 'Brown hills turn green', code: `${std}${P.noise}
 #define W 96
 #define D 26
 float hill[W][D];
@@ -1012,7 +1012,7 @@ void render(void)
     glLightfv(GL_LIGHT0, GL_SPECULAR, spc);
     glLightModelfv(GL_LIGHT_MODEL_AMBIENT, none);
 
-    // Thembu's shell: hard and shiny
+    // Strider's shell: hard and shiny
     material(0.62f, 0.34f, 0.18f, 1.0f, shininess);
     glPushMatrix();
     glTranslatef(-2.3f, 0.6f, 0.0f);
@@ -1130,7 +1130,7 @@ Color mix(Color a, Color b, float t)
     return c;
 }
 
-float evening = 0.0f;        // 0 = monsoon day, 1 = Erid sunset
+float evening = 0.0f;        // 0 = rainy day, 1 = sunset
 bool play = true;
 
 int initialize(void)

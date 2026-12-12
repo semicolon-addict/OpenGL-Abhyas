@@ -1,4 +1,4 @@
-// ds_study.h - the few helpers the study programs use, written for a real Windows build.
+// study.h - the few helpers the study programs use, written for a real Windows build.
 // Include it after windows.h, gl/GL.h and gl/GLU.h.
 #pragma once
 #include <stdio.h>
@@ -116,9 +116,9 @@ inline void stbi_image_free(void*) { }
 #endif
 
 // ---------------------------------------------------------------- sliders
-// Define DS_USE_IMGUI and link Dear ImGui to get the real panel (see your heightMap project).
+// Define STUDY_USE_IMGUI and link Dear ImGui to get the real panel.
 // Otherwise these do nothing and every variable keeps its starting value.
-#ifdef DS_USE_IMGUI
+#ifdef STUDY_USE_IMGUI
 #  include "imgui.h"
 #else
 namespace ImGui

@@ -401,7 +401,7 @@ class FFP {
 
     const getv = (p, v) => { const w = p === C.GL_MODELVIEW_MATRIX ? F.mv[F.mv.length - 1] : p === C.GL_PROJECTION_MATRIX ? F.pj[F.pj.length - 1] : p === C.GL_TEXTURE_MATRIX ? F.tx[F.tx.length - 1] : p === C.GL_VIEWPORT ? F.s.vp : p === C.GL_CURRENT_COLOR ? F.s.col : [p === C.GL_MAX_LIGHTS ? 8 : p === C.GL_MODELVIEW_STACK_DEPTH ? F.mv.length : p === C.GL_MAX_MODELVIEW_STACK_DEPTH ? 32 : p === C.GL_MATRIX_MODE ? F.mm : p === C.GL_MAX_TEXTURE_SIZE ? gl.getParameter(gl.MAX_TEXTURE_SIZE) : p === C.GL_DEPTH_BITS ? gl.getParameter(gl.DEPTH_BITS) : p === C.GL_STENCIL_BITS ? gl.getParameter(gl.STENCIL_BITS) : 0]; w.forEach((x, i) => { v.a[v.o + i] = x; }); };
     for (const n of ['glGetFloatv', 'glGetIntegerv', 'glGetDoublev']) I(n, getv);
-    I('glGetString', p => F.H.str(p === C.GL_VENDOR ? 'DS Demo Study' : p === C.GL_RENDERER ? 'FFP emulator on WebGL' : p === C.GL_VERSION ? '1.4 (emulated)' : ''));
+    I('glGetString', p => F.H.str(p === C.GL_VENDOR ? 'Engine Study' : p === C.GL_RENDERER ? 'FFP emulator on WebGL' : p === C.GL_VERSION ? '1.4 (emulated)' : ''));
 
     /* ---------- GLU and GLUT shapes ---------- */
     I('gluNewQuadric', () => ({ tex: 0, nor: C.GLU_SMOOTH, st: C.GLU_FILL, inv: 1 })); I('gluDeleteQuadric', q => { }); I('gluQuadricTexture', (q, t) => { q.tex = t; }); I('gluQuadricNormals', (q, n) => { q.nor = n; }); I('gluQuadricDrawStyle', (q, s) => { q.st = s; }); I('gluQuadricOrientation', (q, o) => { q.inv = o === C.GLU_INSIDE ? -1 : 1; });
